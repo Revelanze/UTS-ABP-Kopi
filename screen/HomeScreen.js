@@ -7,8 +7,6 @@ import CoffeeCard from '../components/CoffeeCard';
 export default function HomeScreen({ navigation }) {
   return (
     <ScrollView style={styles.container}>
-      <Text style={styles.title}>Kopi Nusantara</Text>
-
       {coffees.map((item) => (
         <CoffeeCard
           key={item.id}
