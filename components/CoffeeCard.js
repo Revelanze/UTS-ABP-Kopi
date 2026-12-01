@@ -1,9 +1,13 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import colors from '../constants/colors';
+import { useFavorites } from '../context/FavoritesContext';
 
-// Kartu untuk satu kopi. Data dan aksi ketuk diterima lewat props.
 export default function CoffeeCard({ coffee, onPress }) {
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const favorit = isFavorite(coffee.id);
+
   return (
     <TouchableOpacity style={styles.card} onPress={onPress}>
       <View style={styles.emojiBox}>
@@ -13,8 +17,20 @@ export default function CoffeeCard({ coffee, onPress }) {
       <View style={styles.info}>
         <Text style={styles.name}>{coffee.name}</Text>
         <Text style={styles.origin}>{coffee.origin}</Text>
-        <Text style={styles.rating}>Rating {coffee.rating}</Text>
+        <View style={styles.ratingRow}>
+          <Ionicons name="star" size={14} color={colors.secondary} />
+          <Text style={styles.rating}>{coffee.rating}</Text>
+        </View>
       </View>
+
+      {/* tombol hati: hati penuh kalau favorit, hati kosong kalau belum */}
+      <TouchableOpacity onPress={() => toggleFavorite(coffee.id)}>
+        <Ionicons
+          name={favorit ? 'heart' : 'heart-outline'}
+          size={24}
+          color={colors.primary}
+        />
+      </TouchableOpacity>
     </TouchableOpacity>
   );
 }
@@ -40,5 +56,6 @@ const styles = StyleSheet.create({
   info: { flex: 1, marginLeft: 12 },
   name: { fontSize: 17, fontWeight: 'bold', color: colors.text },
   origin: { fontSize: 13, color: colors.primary, marginTop: 2 },
-  rating: { fontSize: 13, color: colors.secondary, marginTop: 4, fontWeight: '600' },
+  ratingRow: { flexDirection: 'row', alignItems: 'center', marginTop: 4 },
+  rating: { marginLeft: 4, fontSize: 13, color: colors.secondary, fontWeight: '600' },
 });
